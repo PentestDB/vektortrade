@@ -1,0 +1,39 @@
+# === VektorTrade ===
+# secrets
+.env
+.env.*
+*.env
+
+# databases (trades / backtest)
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.db-shm
+*.db-wal
+
+# logs
+user_data/logs/
+*.log
+logfile.txt
+
+# python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# data / outputs
+user_data/data/
+backtest_results/
+hyperopt_results/
+
+# venv / editors
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+
+# keep .env.example tracked
+!.env.example
+!.gitkeep

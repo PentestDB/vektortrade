@@ -1,0 +1,37 @@
+# =====================================================================
+# VektorTrade Dashboard — Python dependencies
+#
+# การติดตั้ง (เครื่องใหม่):
+#   1) python -m venv .venv  &&  activate venv
+#   2) pip install --upgrade pip
+#   3) (ต้องมี TA-Lib native lib ก่อน — ดูหมายเหตุด้านล่าง)
+#   4) pip install -r requirements.txt
+#   5) (ครั้งแรก) freqtrade create-userdir --userdir user_data   # ถ้ายังไม่มีโครงสร้าง
+#   6) คัดลอก/ตั้งค่า config: user_data/configs/config.json  และไฟล์ .env (ของตัวเอง)
+#
+# แนะนำ Python 3.10–3.13 (แนะนำ 3.12)
+# =====================================================================
+
+# --- UI / Dashboard ---
+streamlit>=1.40
+plotly>=5.20
+pandas>=2.1
+
+# --- Market data / Exchange (ดึงราคาเรียลไทม์ Binance public klines) ---
+ccxt>=4.2
+
+# --- HTTP (Telegram + ดึงข้อมูล) ---
+requests>=2.31
+
+# --- อ่านไฟล์ .env (optional — มี fallback parser ในตัวถ้าไม่ติดตั้ง) ---
+python-dotenv>=1.0
+
+# --- Freqtrade (ใช้รันบอท dry-run/live, backtest, download-data) ---
+# NOTE: freqtrade ต้องใช้ TA-Lib (native C library) ติดตั้งในระบบก่อน:
+#   - Windows: ดาวน์โหลด wheel จาก https://github.com/cgohlke/talib-build/releases
+#              แล้ว `pip install <ไฟล์>.whl` ก่อน
+#   - Ubuntu/Debian: sudo apt-get install build-essential ta-lib
+#   - macOS: brew install ta-lib
+# ถ้าใช้ source fork ของ freqtrade เอง ให้ใช้ `pip install -e <path-to-freqtrade>` แทน freqtrade ด้านล่าง
+freqtrade>=2024.1
+ta-lib>=0.4.28
